@@ -1192,6 +1192,7 @@ async function openArtistDetail(id, meta = {}) {
 }
 
 async function openPlaylistDetail(id, meta = {}, isLocal = false) {
+  const local = isLocal || String(id).startsWith('pl_');
   _detailPrevView = _currentView;
   navigateTo('detail');
 
@@ -1202,7 +1203,7 @@ async function openPlaylistDetail(id, meta = {}, isLocal = false) {
 
   try {
     let playlist;
-    if (isLocal) {
+    if (local) {
       playlist = await DB.playlists.get(id);
       if (playlist) playlist.tracks = playlist.tracks || [];
     } else {
@@ -1231,7 +1232,7 @@ async function openPlaylistDetail(id, meta = {}, isLocal = false) {
       </div>
     `;
 
-    qs('#btn-detail-save').onclick = isLocal ? async () => {
+    qs('#btn-detail-save').onclick = local ? async () => {
       if (confirm(`Delete playlist "${playlist.name}"?`)) {
         await DB.playlists.delete(id);
         navigateBack();

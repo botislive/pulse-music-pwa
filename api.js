@@ -242,7 +242,7 @@ export const API = {
 
   // Get playlist details
   async getPlaylist(id) {
-    const json = await apiFetch(`/api/playlists?id=${id}`);
+    const json = await apiFetch(`/api/playlists?id=${encodeURIComponent(id)}&limit=50`);
     const data = json?.data || json;
     if (!data) return null;
     const playlist = normalizePlaylist(data);
